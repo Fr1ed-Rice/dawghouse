@@ -1,0 +1,191 @@
+/* ============================================================
+   grunge.css — textures, overlays, blend modes, acid effects
+   ============================================================ */
+
+/* ── noise overlay (SVG data URI) ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { opacity: 0.02; }
+}
+
+/* ── vignette ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.45) 100%);
+}
+
+/* ── scanlines ── */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.04) 2px,
+    rgba(0,0,0,0.04) 4px
+  );
+}
+
+/* ── WebGL canvas ── */
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.18;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+#fx-canvas.hidden { opacity: 0; }
+
+/* ── section with subtle texture ── */
+.section-dark {
+  background-color: var(--clr-bg-2);
+}
+.section-darker {
+  background-color: var(--clr-bg);
+}
+
+/* ── acid accent lines ── */
+.acid-line {
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, var(--clr-acid) 0%, transparent 100%);
+  margin-bottom: var(--space-8);
+}
+
+/* ── glitch text effect ── */
+.glitch {
+  position: relative;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.glitch::before {
+  color: var(--clr-neon-mag);
+  clip-path: polygon(0 15%, 100% 15%, 100% 40%, 0 40%);
+  transform: translateX(-3px);
+  animation: glitch-1 4s infinite linear;
+}
+.glitch::after {
+  color: var(--clr-neon-cyan);
+  clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+  transform: translateX(3px);
+  animation: glitch-2 4s infinite linear;
+}
+
+@keyframes glitch-1 {
+  0%, 90%, 100% { transform: translateX(-3px) scaleY(1); opacity: 0.6; }
+  92%           { transform: translateX( 4px) scaleY(1.02); }
+  94%           { transform: translateX(-4px); }
+  96%           { transform: translateX(2px); }
+}
+@keyframes glitch-2 {
+  0%, 88%, 100% { transform: translateX(3px) scaleY(1); opacity: 0.5; }
+  90%           { transform: translateX(-4px) scaleY(0.98); }
+  93%           { transform: translateX(4px); }
+  95%           { transform: translateX(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch::before,
+  .glitch::after { animation: none; opacity: 0; }
+}
+
+/* ── thought card grunge styling ── */
+.thought-card blockquote {
+  font-style: italic;
+}
+
+/* tinted wrapper box */
+.carousel-wrap {
+  background: var(--clr-bg-2);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  position: relative;
+}
+/* acid corner accent */
+.carousel-wrap::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, transparent 50%, rgba(200,255,0,0.07) 50%);
+  border-bottom-right-radius: var(--radius-lg);
+  pointer-events: none;
+}
+
+/* ── hero background blobs ── */
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.12;
+}
+.hero-blob-1 {
+  width: 500px; height: 500px;
+  background: var(--clr-acid);
+  top: -200px; right: -100px;
+}
+.hero-blob-2 {
+  width: 350px; height: 350px;
+  background: var(--clr-neon-mag);
+  bottom: -100px; left: -80px;
+}
+
+/* ── neon text underline ── */
+.neon-under {
+  text-decoration: underline;
+  text-decoration-color: var(--clr-acid);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* ── image hover (projects) ── */
+.project-card img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: var(--radius);
+  filter: grayscale(60%) contrast(1.1);
+  transition: filter var(--transition);
+}
+.project-card:hover img {
+  filter: grayscale(0%) contrast(1.05) saturate(1.2);
+}
+
+/* ── glow on hover for buttons ── */
+.btn-primary:hover {
+  box-shadow: 0 0 20px rgba(200,255,0,0.3), 0 0 40px rgba(200,255,0,0.1);
+}
+
+/* ── section counter marker ── */
+.section-num {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--clr-text-muted);
+  opacity: 0.4;
+  letter-spacing: 0.2em;
+  margin-bottom: var(--space-2);
+}
