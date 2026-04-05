@@ -21,7 +21,7 @@
 
   function register(selector, speed) {
     document.querySelectorAll(selector).forEach(el => {
-      targets.push({ el, speed, base: 0 });
+      targets.push({ el, speed });
     });
   }
 
