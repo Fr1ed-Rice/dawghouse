@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "text": "I like systems that ship: fast iteration + hard metrics over perfect architecture."
+  },
+  {
+    "id": 2,
+    "text": "Motion should clarify hierarchy, not distract from the thing you're trying to say."
+  },
+  {
+    "id": 3,
+    "text": "The best models are the ones still running in production six months later."
+  },
+  {
+    "id": 4,
+    "text": "Documentation is part of the product. If it's not written down, it doesn't exist."
+  },
+  {
+    "id": 5,
+    "text": "Debugging is just reading your own assumptions back to yourself until one of them is wrong."
+  },
+  {
+    "id": 6,
+    "text": "Most complexity is accidental. Start boring, add power only when the friction hurts."
+  },
+  {
+    "id": 7,
+    "text": "Good UX is invisible. You only notice it when it's gone."
+  },
+  {
+    "id": 8,
+    "text": "AI is a multiplier, not a replacement. Know what you're multiplying before you scale."
+  }
+]

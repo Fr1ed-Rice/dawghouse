@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "title": "NeuralNotes",
+    "description": "A real-time collaborative note-taking app powered by a fine-tuned language model that auto-summarises, tags, and links related notes as you write.",
+    "role": "Solo Build",
+    "stack": ["Python", "FastAPI", "React", "OpenAI API", "PostgreSQL", "Docker"],
+    "impact": "Cut average note-review time by 60% in a 20-person beta cohort.",
+    "github": "https://github.com/Fr1ed-Rice/neuralnotes",
+    "demo": "",
+    "image": ""
+  },
+  {
+    "id": 2,
+    "title": "GridWatch",
+    "description": "Anomaly-detection pipeline for power-grid sensor streams. Ingests MQTT telemetry, runs a lightweight LSTM, and fires alerts via webhook with < 2 s latency.",
+    "role": "ML Engineer",
+    "stack": ["Python", "TensorFlow", "Kafka", "InfluxDB", "Grafana"],
+    "impact": "Reduced false-positive alert rate by 40% over rule-based baseline.",
+    "github": "https://github.com/Fr1ed-Rice/gridwatch",
+    "demo": "",
+    "image": ""
+  },
+  {
+    "id": 3,
+    "title": "Canvass",
+    "description": "Browser-based generative art tool. Users sketch a rough shape; a diffusion model in the cloud returns a stylised illustration in < 5 s.",
+    "role": "Full-stack Developer",
+    "stack": ["TypeScript", "Next.js", "Stable Diffusion", "AWS Lambda", "S3"],
+    "impact": "1 200+ unique canvases generated in the first month after launch.",
+    "github": "https://github.com/Fr1ed-Rice/canvass",
+    "demo": "https://canvass.example.com",
+    "image": ""
+  },
+  {
+    "id": 4,
+    "title": "Dawghouse",
+    "description": "This very portfolio — a front-end-only static site with a grunge/acid aesthetic, anime.js-driven motion, WebGL fisheye background, and JSON-driven content.",
+    "role": "Designer + Developer",
+    "stack": ["HTML", "CSS", "JavaScript", "anime.js", "WebGL"],
+    "impact": "You're looking at it.",
+    "github": "https://github.com/Fr1ed-Rice/dawghouse",
+    "demo": "https://fr1ed-rice.github.io/dawghouse",
+    "image": ""
+  }
+]

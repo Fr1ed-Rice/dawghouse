@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Your Name</title>
+  <meta name="description" content="A collection of projects I've built — ML pipelines, full-stack apps, and experiments." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/grunge.css" />
+
+  <!-- anime.js via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
+</head>
+<body>
+
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- ── Navigation ──────────────────────────────────────────── -->
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="logo">DH.</a>
+
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <button class="fx-toggle-btn" id="fx-toggle" onclick="fxToggle()" aria-label="Toggle WebGL effect">
+      FX: ON
+    </button>
+  </nav>
+
+  <!-- ── Page Hero ─────────────────────────────────────────────── -->
+  <header class="page-hero section" aria-label="Projects header">
+    <div class="container">
+      <span class="page-hero-label">// projects</span>
+      <h1>Things I've <span style="color:var(--clr-acid)">Built.</span></h1>
+      <p style="color:var(--clr-text-muted); margin-top:1rem; max-width:60ch;">
+        A selection of projects spanning ML pipelines, full-stack apps, and side experiments.
+        Each one taught me something I didn't expect.
+      </p>
+    </div>
+  </header>
+
+  <div class="sep"></div>
+
+  <!-- ── Projects Grid ─────────────────────────────────────────── -->
+  <main class="section" id="projects-grid" aria-label="Projects">
+    <div class="container">
+
+      <!-- Filter bar (populated by projects.js) -->
+      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter by tag">
+        <button class="filter-btn active" data-filter="all">All</button>
+      </div>
+
+      <!-- Grid (populated by projects.js) -->
+      <div class="projects-grid" id="grid" role="list">
+        <div class="loading-placeholder">Loading projects…</div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── Footer ────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>Built with HTML, CSS &amp; JavaScript · No frameworks were harmed · <a href="https://github.com/Fr1ed-Rice/dawghouse" class="neon-under" target="_blank" rel="noopener">Source on GitHub</a></p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/webgl/fisheye.js"></script>
+  <script src="js/projects.js"></script>
+</body>
+</html>
